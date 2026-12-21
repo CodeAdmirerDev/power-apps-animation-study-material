@@ -1,10 +1,33 @@
-# 06 · Core columns, AutoNumber & Global Choices
+# 06 · Why do some boxes let you type and others give you a list?
 
-[← 05](05-auditing-and-activities.md) · [All 18 lessons](../README.md) · [07 →](07-currency-and-datetime.md)
+[← 05](05-auditing-and-activities.md) · [All 18 lessons](../README.md) · [Table basics](01-why-dataverse.md) · [07 →](07-currency-and-datetime.md)
+
+Picture a paper delivery slip. There is a blank for the address, a box for the number of parcels and a place to tick Standard or Express. Each space asks for a different kind of answer.
+
+## What is a column type?
+
+A **column** is one heading repeated across all entries, such as Parcel count. Its **type** tells the app what kind of answer belongs there. On a screen, the place where you enter that answer is often called a **field**.
+
+| Field | Example | Why this type helps |
+|---|---|---|
+| Address | Flat 2B | Text keeps letters and numbers together |
+| Parcel count | 3 | A whole number lets staff add the parcels |
+| Delivery speed | Express | A choice gives everyone the same spelling |
+| Slip number | DEL-00042 | An automatic number saves typing a new reference each time |
+
+## Why agree on the options?
+
+If staff type “Fast”, “Urgent” and “Express” for the same service, searching for Express misses two slips. A shared list helps people count and compare entries.
+
+**Try it.** A postcode starts with zero. Should the app treat it like a parcel count?
+
+**Answer.** Store it as text. You need the exact code, including its first zero. Nobody needs to add two postcodes together.
+
+## Core columns, AutoNumber & Global Choices
 
 An order marked High becomes Low in a support report. Both teams used the number 1, but each attached a different meaning to it.
 
-A **column type** defines what a field can hold. Use text for a description, a whole number for a count, currency for a price and a lookup for a link to a customer. A **choice** lets someone pick from named options. Each option has a stored numeric value and a displayed label.
+The animation focuses on two ways to save typing. A **choice** lets staff pick an option. The app can store a number for that option while showing staff a word. An **autonumber** gives a new entry a reference automatically.
 
 ## Decode the two lists
 

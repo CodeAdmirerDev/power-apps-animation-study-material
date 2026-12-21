@@ -1,8 +1,29 @@
-# 04 · Primary name, GUID primary key & alternate keys
+# 04 · How do you tell two people with the same name apart?
 
-[← 03](03-table-ownership.md) · [All 18 lessons](../README.md) · [05 →](05-auditing-and-activities.md)
+[← 03](03-table-ownership.md) · [All 18 lessons](../README.md) · [Table basics](01-why-dataverse.md) · [05 →](05-auditing-and-activities.md)
 
-Payroll sends a correction for Priya Sharma. Two employees have that name. Updating the first search result could change the wrong person’s record.
+Imagine a teacher calling “Priya” and two students answering. A roll number solves the problem because each student in that class has a different one.
+
+## What is a key?
+
+A **key** is one fact, or a combination of facts, that identifies a single entry in a table. **Unique** means no two entries in that group share the same key.
+
+| Class | Roll number | Name |
+|---|---|---|
+| 5A | 12 | Priya |
+| 5B | 12 | Priya |
+
+## Why does it matter?
+
+If a teacher corrects a mark using only the name, the wrong child might get the correction. Even 12 alone is unclear across classes. Together, class and roll number find one student in this register.
+
+**Try it.** If Priya in 5B changes her name, should the school create a second entry for her?
+
+**Answer.** No. Find her existing entry using 5B and 12, then correct the name. At work, a stable employee number can serve a similar purpose when two systems exchange information.
+
+## Primary name, GUID primary key & alternate keys
+
+The payroll team, which handles staff pay, sends a correction for Priya Sharma. Two employees have that name. Updating the first search result could change the wrong person’s record.
 
 | Primary name | Primary key, shortened here | Employee code |
 |---|---|---|
@@ -20,7 +41,7 @@ Pause the first track after the search. Import A finds no EMP-1042. Import B che
 1. Decide whether the code is unique across the company. If two payroll systems reuse numbers, include a source identifier in the key.
 2. Clean up duplicates and reject missing codes in the import. Null key values can leave a gap in uniqueness enforcement.
 3. Create the alternate key and wait for its index to become **Active**. An index is the structure that enforces uniqueness here.
-4. Use an **upsert**, a request to update a matching row or create it if missing. A sample Web API target is `PATCH cr1a_employees(cr1a_employeecode='EMP-1042')`. Substitute your actual entity set and logical column names.
+4. Use an **upsert**, a request to update a matching row or create it if missing. Here is an optional technical example for someone connecting two programs through the Web API. The request starts with `PATCH cr1a_employees(cr1a_employeecode='EMP-1042')`. Substitute your actual entity set and logical column names.
 
 ## Try three messages
 

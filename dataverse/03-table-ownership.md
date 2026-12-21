@@ -1,8 +1,24 @@
-# 03 · Table ownership: User/Team vs. Organization
+# 03 · Who is responsible for each entry?
 
-[← 02](02-table-types.md) · [All 18 lessons](../README.md) · [04 →](04-keys-and-primary-name.md)
+[← 02](02-table-types.md) · [All 18 lessons](../README.md) · [Table basics](01-why-dataverse.md) · [04 →](04-keys-and-primary-name.md)
 
-Two agents use the same support app. Both need the list of regions, but each should see only their own tickets. The difference starts with **ownership**, the way Dataverse associates records with a person, team or organization.
+At a repair shop, Asha handles one complaint and Ravi handles another. Both use the same list of service areas. The complaints need someone responsible for them. A service area such as North does not change when Asha goes on leave.
+
+## What does ownership mean?
+
+In Dataverse, a **record** is one entry, such as a repair request. Its **owner** can be a person or a team responsible for it. A **team** is a group of people who can handle work together. An **organization** here means the whole group using this Dataverse system.
+
+## Why decide this before creating a table?
+
+For repair requests, you might want a “My work” list that changes when a request passes to a colleague. For a shared list of areas, everyone with permission to read it needs the same entries.
+
+**Try it.** Asha hands over a broken-screen complaint to Ravi. What should change?
+
+**Answer.** Change the owner of the complaint. Keep the same complaint number and service area. Ownership helps decide access, but other permissions can also let someone see the record.
+
+## Table ownership: User/Team vs. Organization
+
+In the animation, a **ticket** is a request for help and an **agent** is the person handling it. Both agents need the regional list. Each should initially see only their own tickets.
 
 **Privilege** means permission to perform an operation such as Read. **Access depth** describes which rows that privilege can cover. **Sharing** can give someone access to a particular row beyond the rows they usually see.
 

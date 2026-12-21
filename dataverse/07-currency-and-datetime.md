@@ -1,12 +1,28 @@
-# 07 · Currency & Date/Time behaviors
+# 07 · Why can the same date or amount mean different things?
 
-[← 06](06-choices-and-autonumber.md) · [All 18 lessons](../README.md) · [08 →](08-formula-calculated-rollup.md)
+[← 06](06-choices-and-autonumber.md) · [All 18 lessons](../README.md) · [Table basics](01-why-dataverse.md) · [08 →](08-formula-calculated-rollup.md)
+
+You receive two messages. One says “The price is 100.” The other says “Call me at 9.” Before paying or calling, you need to know which money the seller uses and whose clock shows 9.
+
+## What details give a value meaning?
+
+**Currency** is the unit of money, such as Indian rupees or euros. A **time zone** is a region’s way of setting its local clock. A **calendar date** names a day. An **instant** is one exact moment that people in different places may describe with different clock times.
+
+## Why does an app need to know the difference?
+
+If a birthday is 15 August, the birthday list should show 15 August in every office. For a live video call, people need to join at the same moment. Their invitations may show different local times.
+
+**Try it.** Hyderabad and London are holding a joint meeting. Should everyone see the same clock reading?
+
+**Answer.** Show the meeting in each person’s local time so everyone joins together. For the birthday list, keep the date unchanged. The calculation below shows how confusing these two ideas can move a birthday by a day.
+
+## Currency & Date/Time behaviors
 
 Asha’s birthday is 15 August. A colleague overseas opens the app and sees 14 August. The app has treated a calendar date as an instant on a clock.
 
 ## Trace the conversion
 
-**UTC** is a shared time reference. An offset tells you how far a local clock is ahead of or behind it. The animation starts at midnight in India.
+**UTC** (Coordinated Universal Time) is a shared time reference. In the animation, IST means Indian Standard Time. An offset tells you how far a local clock is ahead of or behind it. The animation starts at midnight in India.
 
 | Clock | Calculation | Result |
 |---|---|---|

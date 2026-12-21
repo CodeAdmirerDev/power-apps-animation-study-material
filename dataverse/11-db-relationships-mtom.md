@@ -1,12 +1,34 @@
-# 11 · Many-to-Many (M:M): Students ↔ Courses
+# 11 · What if people can join several classes?
 
-[← 10](10-db-relationships-1tom.md) · [All 18 lessons](../README.md) · [12 →](12-polymorphic-lookups.md)
+[← 10](10-db-relationships-1tom.md) · [All 18 lessons](../README.md) · [Table basics](01-why-dataverse.md) · [12 →](12-polymorphic-lookups.md)
 
-Asha studies Dataverse and Power Fx. Ravi also studies Dataverse. A student can join several courses and a course can have several students. This is a **many-to-many** relationship.
+Asha joins yoga and painting. Ravi also joins yoga. Start by asking two questions. Can one person join several classes? Can one class have several people? Here both answers are yes.
+
+## What does many-to-many mean?
+
+A **many-to-many relationship** connects two lists where either side can have several matches on the other side. The short label is **M:M**. To see it on paper, write one sign-up per line.
+
+| Person | Class |
+|---|---|
+| Asha | Yoga |
+| Asha | Painting |
+| Ravi | Yoga |
+
+## Why keep the sign-up itself?
+
+Suppose Asha has paid for yoga but still owes the painting fee. A single “Paid” box beside her name would be misleading. A box beside Yoga would also be misleading because Ravi may still owe his fee. The payment belongs to one person’s sign-up for one class.
+
+**Try it.** How many people, classes and sign-ups are shown?
+
+**Answer.** Two people, two classes and three sign-ups. In the next example a sign-up is called an **enrollment**. A grade belongs to that enrollment just as the fee did.
+
+## Many-to-Many (M:M): Students ↔ Courses
+
+The animation uses two courses called Dataverse and Power Fx. Asha takes both, and Ravi takes Dataverse. Now the school needs to decide how to record the results.
 
 ## Decide what the connection means
 
-If you only need a roster, a **native many-to-many relationship** lets Dataverse maintain pairs of linked records in an internal intersect table. Adding and removing membership is straightforward. You cannot add your own Grade column to that hidden link.
+If you only need a roster, a **native many-to-many relationship** lets Dataverse maintain pairs of linked records in an internal list of student and course pairs, called an intersect table. Adding and removing membership is straightforward. You cannot add your own Grade column to that hidden link.
 
 When the connection has facts of its own, give it a name. An **Enrollment** is one attempt by a particular student in a particular course. It has two lookups, one to Student and one to Course. Each student and each course can now have many enrollment rows.
 

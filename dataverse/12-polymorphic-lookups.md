@@ -1,10 +1,26 @@
-# 12 · Polymorphic lookups: Customer, Owner & Regarding
+# 12 · How can one customer box accept a person or a company?
 
-[← 11](11-db-relationships-mtom.md) · [All 18 lessons](../README.md) · [13 →](13-cascading-rules.md)
+[← 11](11-db-relationships-mtom.md) · [All 18 lessons](../README.md) · [Table basics](01-why-dataverse.md) · [13 →](13-cascading-rules.md)
+
+A florist delivers flowers to Meera on Monday and to a hotel on Tuesday. Both receipts have a box marked Customer. The first points to a person’s contact card. The second points to a business record.
+
+## What is a lookup?
+
+A **lookup** is a field where you select an existing entry. The app remembers which entry you selected, even if its displayed name changes. A **polymorphic lookup** is the technical name for a lookup that can point to more than one kind of entry. For each receipt it still points to just one buyer.
+
+## Why remember the kind of buyer?
+
+A company may have a registered business name. A person may have a first name and a family name. The app needs to know which type of entry to open before it asks for a name.
+
+**Try it.** Your address book has both a person named Rose and a shop named Rose. What must a receipt remember to open the right entry?
+
+**Answer.** It needs the kind of list and the exact entry in that list. In Dataverse, a company is commonly stored as an **Account** and a person as a **Contact**.
+
+## Polymorphic lookups: Customer, Owner & Regarding
 
 A shop sells to Northwind Ltd and to Asha as an individual. The receipt needs one customer. How can a single field point to two kinds of records?
 
-A regular **lookup** points to one target table. A **polymorphic lookup** can refer to one row from a permitted set of tables. Think of the reference as a pair containing the target type and the row identifier. The displayed name helps a person read it.
+A reference to a specific record needs both the target type (which list) and the row identifier (which entry). The displayed name helps a person read it.
 
 ## Compare the two screens
 
@@ -21,7 +37,7 @@ A built-in **Customer** lookup allows an Account or a Contact in a single field.
 ## Trace the report
 
 1. Read the customer reference on the purchase and handle a missing value.
-2. Inspect its logical target type. For a Web API lookup, request the lookup logical name annotation where appropriate.
+2. Inspect its logical target type. For developers using the Web API to request data, the lookup logical name annotation can tell the program which table to read.
 3. For an account, read its company name. For a contact, read the person’s full name. Verify the caller can access the target.
 
 ## Try a confusing pair

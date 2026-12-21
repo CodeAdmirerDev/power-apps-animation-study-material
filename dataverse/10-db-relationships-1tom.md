@@ -1,8 +1,24 @@
-# 10 · One-to-Many (1:M): Customer → Orders
+# 10 · How can one person have many orders?
 
-[← 09](09-db-relationships-1to1.md) · [All 18 lessons](../README.md) · [11 →](11-db-relationships-mtom.md)
+[← 09](09-db-relationships-1to1.md) · [All 18 lessons](../README.md) · [Table basics](01-why-dataverse.md) · [11 →](11-db-relationships-mtom.md)
 
-Asha places three orders. The team wants one customer profile, all three receipts and room for the fourth order without editing the table definition.
+A bakery has one contact card for Asha. On Monday she buys bread. On Friday she orders a cake. The bakery needs both receipts and one reliable place to find her phone number.
+
+## What does one-to-many mean?
+
+One customer can have many orders. Each of these orders belongs to one customer. The two lists are connected by a **lookup**, a field that points from an order to the customer’s entry. The short label **1:M** means one to many.
+
+## Why put the customer number on the receipt?
+
+You can write the same customer number on each new receipt. There is no need to predict how many orders Asha will ever place. Her current phone number lives on her contact card, so staff can correct it in one place.
+
+**Try it.** On Saturday she places another order. How many contact cards and receipts should the bakery have for her?
+
+**Answer.** One contact card and three receipts. Keep each receipt’s date, items and agreed price on that receipt. Those facts belong to a particular purchase.
+
+## One-to-Many (1:M): Customer → Orders
+
+In the animation, Asha places three orders. The team wants one customer profile, all three receipts and room for the fourth order without editing the table definition.
 
 **One-to-many** describes the relationship from one customer to many orders. **Many-to-one** describes the same relationship looking back from orders. The **parent** is Customer. The **child** is Order. A **lookup** on each child identifies its parent.
 

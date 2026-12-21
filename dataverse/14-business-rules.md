@@ -1,10 +1,29 @@
-# 14 · Business Rules: scopes, power & hard limits
+# 14 · How does an app know when to stop a mistake?
 
-[← 13](13-cascading-rules.md) · [All 18 lessons](../README.md) · [15 →](15-security-model.md)
+[← 13](13-cascading-rules.md) · [All 18 lessons](../README.md) · [Table basics](01-why-dataverse.md) · [15 →](15-security-model.md)
 
-A sales team allows discounts up to and including 50%. A seller enters 60% in a form. Later an integration sends the same value. Should the outcome depend on which screen was open?
+A booking desk accepts up to six people at a table. A caller asks for seven. The receptionist checks the number and suggests a larger table. An online booking should follow the same policy.
 
-A **business rule** combines a condition with an action. The **scope** decides where it runs. **Client-side** logic runs in the user interface. **Server-side** logic can enforce a requirement when a supported request reaches Dataverse.
+## What is a business rule?
+
+A **business rule** turns an everyday policy into an instruction the app can follow. It has a **condition**, the question the app checks, and an **action**, what the app does when the answer is yes.
+
+- Condition — Is the group larger than six?
+- Action — Stop the booking and explain how to choose a larger table.
+
+## Why does it matter where the check runs?
+
+An employee might use a booking screen while a travel website sends bookings directly to the same system. If only the screen checks group size, the website may send a booking that exceeds the limit. **Scope** means where a rule applies.
+
+**Try it.** Would a party of exactly six be stopped? What about seven?
+
+**Answer.** Six fits. Seven is too many. Checking the exact limit helps you spot the difference between “more than six” and “six or more.” The sales example uses the same idea for a discount.
+
+## Business Rules: scopes, power & hard limits
+
+A sales team allows discounts up to and including 50%. A seller enters 60% in a form. Later another program sends the same value directly. This connection between programs is called an **integration**. Should the outcome depend on which screen was open?
+
+A **form** is a screen for entering details. An **API** lets another program send those details directly. **Client-side** logic runs in the user interface. **Server-side** logic can enforce a requirement when a supported request reaches Dataverse.
 
 ## Turn a sentence into a test
 

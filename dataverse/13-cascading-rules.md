@@ -1,10 +1,28 @@
-# 13 · Cascading rules: Parental, Referential & Restrict
+# 13 · If I remove a name, what happens to its receipts?
 
-[← 12](12-polymorphic-lookups.md) · [All 18 lessons](../README.md) · [14 →](14-business-rules.md)
+[← 12](12-polymorphic-lookups.md) · [All 18 lessons](../README.md) · [Table basics](01-why-dataverse.md) · [14 →](14-business-rules.md)
+
+Imagine a customer card with three receipts clipped to it. If someone takes the card out of the drawer, what should happen to the receipts? You could keep everything together, throw everything away or keep the receipts separately.
+
+## What is a cascading rule?
+
+In an app, a **link** connects each receipt to its customer. A **cascading rule** tells the app how an action on one entry affects the entries connected to it. Here the action is deleting the customer.
+
+## Why decide in advance?
+
+A cashier might think they are removing one old name. A rule could remove years of purchases at the same time. A different rule could leave the receipts in place but make it difficult to tell whose they were.
+
+**Try it.** The shop must keep every receipt connected to the original customer. Which paper option fits?
+
+**Answer.** Leave the card and receipts together. In the app, **Restrict** can block the deletion while receipts still refer to the customer. If the customer has stopped shopping, marking the card inactive may solve the real problem.
+
+Use paper for this exercise. If you try the animation’s actions in an app, use only made-up records in a separate practice system.
+
+## Cascading rules: Parental, Referential & Restrict
 
 A customer has 50 orders. Someone deletes the customer. Will the orders disappear, stay linked or become hard to trace? The answer depends on the relationship’s **delete behavior**.
 
-A **cascade** is an effect that an operation on one record has on related records. A **parental** relationship can propagate several operations. **Referential** behavior generally keeps records more independent. Inspect the setting for the specific action, since Delete, Assign and Share answer different questions.
+In this example the customer is the **parent** record and the orders are the **child** records. A **parental** relationship can propagate several operations. **Referential** behavior generally keeps records more independent. Inspect the setting for the specific action, since Delete, Assign and Share answer different questions.
 
 ## Predict before playing
 
